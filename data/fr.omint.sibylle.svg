@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Sibylle</title>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="#3b2175"/>
+  <path d="M18 64A56 56 0 0 1 110 64A56 56 0 0 1 18 64Z" fill="#ff7a1a" stroke="#ff7a1a" stroke-width="6" stroke-linejoin="round"/>
+  <path transform="translate(0 -3)" d="M58.5 68.3A10.0 10.0 0 1 1 69.5 68.3L73.5 84.0H54.5Z" fill="#3b2175" stroke="#3b2175" stroke-width="2" stroke-linejoin="round"/>
+</svg>

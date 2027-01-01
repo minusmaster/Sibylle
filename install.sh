@@ -7,6 +7,7 @@ cd "$(dirname "$0")"
 config=${XDG_CONFIG_HOME:-$HOME/.config}
 bin=$HOME/.local/bin/sibylle
 desktop=${XDG_DATA_HOME:-$HOME/.local/share}/applications/fr.omint.sibylle.desktop
+icon=${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/scalable/apps/fr.omint.sibylle.svg
 bar=$config/omarchy/shell.json
 binds=$config/hypr-omarchy/bindings.lua
 [ -f "$binds" ] || binds=$config/hypr/bindings.lua
@@ -43,7 +44,7 @@ if [ "${1:-}" = --uninstall ]; then
         replace "$binds" <<< "$new"
         binds_changed=1
     fi
-    rm -f "$bin" "$desktop"
+    rm -f "$bin" "$desktop" "$icon"
     reload
     echo "Sibylle retirée. Profils conservés dans $config/sibylle."
     exit
@@ -54,6 +55,8 @@ fi
 install -Dm755 target/release/sibylle "$bin"
 # Chemin absolu : ~/.local/bin n'est pas toujours dans le PATH du bureau.
 mkdir -p "$(dirname "$desktop")"
+install -Dm644 data/fr.omint.sibylle.svg "$icon"
+touch "${icon%/scalable/*}" # un icon-theme.cache plus récent que le dossier masquerait l'icône
 sed "s|^Exec=sibylle|Exec=$bin|" data/fr.omint.sibylle.desktop > "$desktop"
 
 if [ ! -f "$bar" ]; then

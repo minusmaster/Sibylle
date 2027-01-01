@@ -1,3 +1,5 @@
+<img src="data/fr.omint.sibylle.svg" width="128" alt="">
+
 # Sibylle
 
 Gestionnaire de mots de passe déterministe pour Wayland, inspiré de Mistikee. Les mots de passe

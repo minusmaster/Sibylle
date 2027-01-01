@@ -184,7 +184,7 @@ impl Ui {
         let import = gtk::Button::builder().label("Importer d'une autre application").css_classes(["pill"]).build();
         let add_query = gtk::Button::builder().can_shrink(true).css_classes(["pill", "suggested-action"]).build();
         let welcome = status_page(
-            "dialog-password-symbolic",
+            "fr.omint.sibylle",
             "Bienvenue",
             "Retiens un seul mot de passe maître : Sibylle recalcule ceux de tous tes sites, sans jamais les stocker.",
             &[&add_first, &import, &try_quick],

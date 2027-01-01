@@ -3,6 +3,7 @@
 N=$1; export HOME=/tmp/e2e-$N XDG_RUNTIME_DIR=/tmp/e2e-$N/run; rm -rf $HOME; mkdir -p $HOME/.config/sibylle $XDG_RUNTIME_DIR; chmod 700 $XDG_RUNTIME_DIR
 export WLR_BACKENDS=headless WLR_RENDERER=pixman WLR_LIBINPUT_NO_DEVICES=1 GSK_RENDERER=cairo LIBGL_ALWAYS_SOFTWARE=1 XDG_CACHE_HOME=$HOME/.cache
 export ADW_DEBUG_COLOR_SCHEME=prefer-dark
+install -Dm644 /w/data/fr.omint.sibylle.svg $HOME/.local/share/icons/hicolor/scalable/apps/fr.omint.sibylle.svg
 unset DISPLAY
 printf 'xwayland disable\noutput HEADLESS-1 resolution 900x800\nfor_window [app_id="fr.omint.sibylle"] floating enable\n' > $HOME/sway.cfg
 
