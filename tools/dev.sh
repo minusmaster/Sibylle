@@ -1,6 +1,6 @@
 #!/bin/bash
 # Compilation et essais dans un conteneur sur uas-dev, depuis le poste ou depuis uas-dev.
-# usage : tools/dev.sh start | build | test | ref | e2e [scénario…] | stop
+# usage : tools/dev.sh start | build | deb | test | ref | e2e [scénario…] | stop
 set -eu
 on() { if [ "$(hostname)" = uas-dev ]; then bash -c "$1"; else ssh uas-dev "$1"; fi; }
 in_box() { on "docker exec ${2:-} sibylle-dev sh -c '$1'"; }
@@ -13,6 +13,8 @@ start)
         docker run -d --name sibylle-dev --device /dev/uhid --device-cgroup-rule \"c \$major:3 rwm\" --device-cgroup-rule \"c \$major:4 rwm\" -v $P:/w -v sibylle-cache:/cache -w /w -e CARGO_HOME=/cache/cargo -e CARGO_TARGET_DIR=/cache/target sibylle-build sleep infinity" ;;
 build)
     in_box 'cargo fmt && cargo build --release --locked && install -D /cache/target/release/sibylle target/release/sibylle; r=$?; chown -R 1000:1000 /w; exit $r' ;;
+deb)
+    in_box 'tools/deb.sh; r=$?; chown -R 1000:1000 target; exit $r' ;;
 test)
     in_box 'export CARGO_TARGET_DIR=/cache/target-test; cargo test --locked && cargo clippy --locked --all-targets -- -D warnings' ;;
 ref)
