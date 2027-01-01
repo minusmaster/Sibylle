@@ -1,0 +1,20 @@
+{"folders":[{"icon":"1","parent_uuid":"","title":"Travail","updated_at":1,"uuid":"f1"}],
+"items":[
+{"archived":0,"category":"login","favorite":0,"title":"GitHub","subtitle":"franck","template_type":"login.default","trashed":0,"note":"une note","uuid":"1","folders":["f1"],"icon":{"fav":"","image":{"file":""},"type":1,"uuid":""},"fields":[
+ {"deleted":0,"label":"Username","order":1,"sensitive":0,"type":"username","uid":1,"value":"franck"},
+ {"deleted":0,"label":"E-mail","order":2,"sensitive":0,"type":"email","uid":2,"value":"franck@exemple.fr"},
+ {"deleted":1,"label":"Password","order":3,"sensitive":1,"type":"password","uid":3,"value":"supprime"},
+ {"deleted":0,"label":"Password","order":4,"sensitive":1,"type":"password","uid":4,"value":"Abc\"def-1","history":[{"updated_at":1,"value":"vieux"}]},
+ {"deleted":0,"label":"2FA","order":5,"sensitive":1,"type":"totp","uid":5,"value":"JBSWY3DP"}]},
+{"title":"Impots","category":"login","template_type":"login.default","trashed":0,"note":"","uuid":"2","fields":[
+ {"deleted":0,"label":"Username","type":"username","sensitive":0,"value":""},
+ {"deleted":0,"label":"E-mail","type":"email","sensitive":0,"value":"moi@exemple.fr"},
+ {"deleted":0,"label":"Password","type":"password","sensitive":1,"value":"ancien mot"}]},
+{"title":"Accentué","category":"login","template_type":"login.default","trashed":0,"note":"","uuid":"3","fields":[
+ {"deleted":0,"label":"Username","type":"username","sensitive":0,"value":"a"},
+ {"deleted":0,"label":"Password","type":"password","sensitive":1,"value":"clé-secrète"}]},
+{"title":"Jeté","category":"login","template_type":"login.default","trashed":1,"note":"","uuid":"4","fields":[
+ {"deleted":0,"label":"Password","type":"password","sensitive":1,"value":"x"}]},
+{"title":"Carte","category":"creditcard","template_type":"creditcard.default","trashed":0,"note":"","uuid":"5","fields":[
+ {"deleted":0,"label":"Number","type":"ccNumber","sensitive":0,"value":"4111"}]}
+]}

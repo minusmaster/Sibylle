@@ -1,0 +1,23 @@
+[package]
+name = "sibylle"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+resolver = "3"
+description = "Gestionnaire de mots de passe déterministe, sans oracle, natif Wayland"
+license = "GPL-3.0-or-later"
+
+[dependencies]
+adw = { package = "libadwaita", version = "0.8", features = ["v1_5"] }
+argon2 = { version = "0.5", features = ["zeroize"] }
+getrandom = "0.3"
+gtk = { package = "gtk4", version = "0.10", features = ["v4_12"] }
+hkdf = "0.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+zeroize = { version = "1", features = ["serde"] }
+
+[profile.release]
+lto = "thin"
+strip = true

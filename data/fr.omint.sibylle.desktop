@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Sibylle
+Comment=Gestionnaire de mots de passe déterministe
+Exec=sibylle
+Icon=dialog-password
+Terminal=false
+Categories=Utility;Security;
+Keywords=password;motdepasse;
